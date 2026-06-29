@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Property Categories & Luxury Listings | AURA Elite</title>
+  <meta name="description" content="Browse our curated collection of luxury villas, premium apartments, waterfront penthouses, Grade-A commercial office buildings, and high-yield investment properties.">
+  <meta name="keywords" content="luxury villas listings, penthouses Worli, office space BKC, beachfront villas Goa, real estate search India">
+  <link rel="canonical" href="https://www.auraelite.com/categories.html">
+  
+  <!-- OPEN GRAPH & TWITTER -->
+  <meta property="og:title" content="Elite Property Categories & Listings | AURA Elite">
+  <meta property="og:description" content="View our portfolio of luxury residential and commercial real estate. Advanced filter tools included.">
+  <meta property="og:image" content="https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?auto=format&fit=crop&w=800&q=80">
+  <meta property="og:url" content="https://www.auraelite.com/categories.html">
+  <meta property="og:type" content="website">
+
+  <!-- STYLES -->
+  <link rel="stylesheet" href="css/style.css">
+  
+  <!-- FONTS & ICONS (CDN) -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+  <!-- HEADER -->
+  <header></header>
+
+  <!-- BREADCRUMBS -->
+  <section class="breadcrumbs-section">
+    <div class="container">
+      <div class="breadcrumbs">
+        <a href="index.html">Home</a>
+        <i data-lucide="chevron-right" style="width:14px; height:14px;"></i>
+        <span>Categories & Listings</span>
+      </div>
+    </div>
+  </section>
+
+  <main class="page-transition">
+    <!-- PAGE BANNER -->
+    <section class="page-banner">
+      <div class="container">
+        <span class="section-subtitle">Our Portfolio</span>
+        <h1>Curated Property Categories</h1>
+        <div class="section-divider-line"></div>
+      </div>
+    </section>
+
+    <!-- PROPERTY CATEGORIES SHOWCASE -->
+    <section class="page-section">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-subtitle">Collection Breakdown</span>
+          <h2 class="section-title">Explore by Asset Class</h2>
+          <p>Each category is structured around distinct investment criteria, aesthetic architectural styles, and geographic profiles.</p>
+          <div class="section-divider-line"></div>
+        </div>
+
+        <!-- Dynamic Category Cards (Rendered via JS with Descriptions, Features, Images, CTA) -->
+        <div class="cards-grid" id="categories-grid-container" style="grid-template-columns: repeat(2, 1fr);">
+          <!-- Category list dynamically populated -->
+        </div>
+      </div>
+    </section>
+
+    <!-- LIVE FILTER LISTINGS SECTION -->
+    <section class="page-section" id="listings-anchor" style="background-color: var(--bg-secondary); border-top: 1px solid var(--border-color); border-bottom: 1px solid var(--border-color);">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-subtitle">Real-Time Search</span>
+          <h2 class="section-title">Bespoke Listing Registry</h2>
+          <p>Use our advanced filters to screen our active luxury listings portfolio.</p>
+          <div class="section-divider-line"></div>
+        </div>
+
+        <!-- FILTER BAR -->
+        <div class="search-widget glass" style="margin: 0 auto 50px auto; box-shadow: var(--shadow-sm);">
+          <div class="search-grid" id="listings-filter-form">
+            <div class="search-group">
+              <label for="filter-location">Location</label>
+              <select id="filter-location">
+                <option value="all">Any Location</option>
+                <option value="Assagao">Goa (Assagao)</option>
+                <option value="Worli">Mumbai (Worli)</option>
+                <option value="Lutyens">Delhi (Lutyens)</option>
+                <option value="BKC">Mumbai (BKC)</option>
+                <option value="Alibaug">Alibaug</option>
+                <option value="Shimla">Shimla</option>
+              </select>
+            </div>
+            <div class="search-group">
+              <label for="filter-category">Asset Category</label>
+              <select id="filter-category">
+                <option value="all">Any Category</option>
+                <option value="luxury-villas">Luxury Villas</option>
+                <option value="premium-apartments">Premium Apartments</option>
+                <option value="penthouses">Penthouses</option>
+                <option value="commercial-offices">Commercial Offices</option>
+                <option value="vacation-homes">Vacation Homes</option>
+              </select>
+            </div>
+            <div class="search-group">
+              <label for="filter-budget">Max Price</label>
+              <select id="filter-budget">
+                <option value="all">Any Budget</option>
+                <option value="150000000">Under ₹15 Cr</option>
+                <option value="250000000">Under ₹25 Cr</option>
+                <option value="500000000">Under ₹50 Cr</option>
+              </select>
+            </div>
+            <div class="search-group">
+              <label for="filter-beds">Size (BHK)</label>
+              <select id="filter-beds">
+                <option value="all">Any size</option>
+                <option value="3">3+ BHK</option>
+                <option value="5">5+ BHK</option>
+              </select>
+            </div>
+            <button id="reset-filters-btn" class="btn btn-outline" style="height: 46px; font-size: 0.8rem; letter-spacing:0;">Reset</button>
+          </div>
+        </div>
+
+        <!-- PROPERTIES RENDER GRID -->
+        <div class="cards-grid" id="listings-grid-container">
+          <!-- Populated dynamically -->
+        </div>
+
+        <!-- EMPTY STATE -->
+        <div id="no-listings-message" style="display:none; text-align:center; padding:50px; color:var(--text-muted);">
+          <i data-lucide="search-slash" style="width:48px; height:48px; margin-bottom:15px; color:var(--accent-secondary);"></i>
+          <h3>No matching elite properties found.</h3>
+          <p>Adjust your filters or contact our Private Office for confidential off-market allocations.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer></footer>
+
+  <!-- SCRIPTS -->
+  <script src="js/data.js"></script>
+  <script src="js/main.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      if (typeof RealEstateData === "undefined") return;
+
+      // 1. RENDER 8 CATEGORIES SHOWCASE
+      const catContainer = document.getElementById("categories-grid-container");
+      if (catContainer) {
+        let catHtml = "";
+        RealEstateData.categories.forEach(cat => {
+          const featuresList = cat.features.map(f => `<li><i data-lucide="check" style="width:14px; color:var(--accent-primary); margin-right:6px;"></i>${f}</li>`).join("");
+          
+          catHtml += `
+            <div class="property-card" style="flex-direction: row; height: 350px;">
+              <div class="property-img-container" style="width: 45%; height: 100%; flex-shrink: 0;">
+                <img src="${cat.image}" alt="${cat.name}" style="height:100%;">
+              </div>
+              <div class="property-info" style="width: 55%; padding: 30px;">
+                <h3 style="font-size: 1.6rem; margin-bottom: 8px;">${cat.name}</h3>
+                <p style="font-size: 0.85rem; line-height: 1.5; margin-bottom: 15px;">${cat.description}</p>
+                <ul style="list-style: none; padding: 0; margin-bottom: 20px; font-size: 0.8rem; display:grid; grid-template-columns: 1fr 1fr; gap:6px;">
+                  ${featuresList}
+                </ul>
+                <button class="btn btn-gold" style="padding: 10px 20px; font-size:0.75rem;" onclick="filterByCategory('${cat.id}')">${cat.cta}</button>
+              </div>
+            </div>
+          `;
+        });
+        catContainer.innerHTML = catHtml;
+      }
+
+      // 2. PARSE HOMEPAGE QUERY PARAMS
+      const urlParams = new URLSearchParams(window.location.search);
+      const queryLoc = urlParams.get("location") || "all";
+      const queryCat = urlParams.get("category") || "all";
+      const queryBudget = urlParams.get("budget") || "all";
+      const queryBeds = urlParams.get("beds") || "all";
+
+      // Set input values to match queries
+      if (queryLoc !== "all") {
+        // Find matching option that has location substring
+        const select = document.getElementById("filter-location");
+        for (let option of select.options) {
+          if (option.value.toLowerCase().includes(queryLoc.toLowerCase()) || queryLoc.toLowerCase().includes(option.value.toLowerCase())) {
+            option.selected = true;
+            break;
+          }
+        }
+      }
+      if (queryCat !== "all") document.getElementById("filter-category").value = queryCat;
+      if (queryBudget !== "all") document.getElementById("filter-budget").value = queryBudget;
+      if (queryBeds !== "all") document.getElementById("filter-beds").value = queryBeds;
+
+      // Render & filter initial listings
+      filterListings();
+
+      // Bind dynamic filtering to form controls
+      const filterLoc = document.getElementById("filter-location");
+      const filterCat = document.getElementById("filter-category");
+      const filterBudget = document.getElementById("filter-budget");
+      const filterBeds = document.getElementById("filter-beds");
+      
+      const changeHandler = () => { filterListings(); };
+      filterLoc.addEventListener("change", changeHandler);
+      filterCat.addEventListener("change", changeHandler);
+      filterBudget.addEventListener("change", changeHandler);
+      filterBeds.addEventListener("change", changeHandler);
+
+      document.getElementById("reset-filters-btn").addEventListener("click", () => {
+        filterLoc.value = "all";
+        filterCat.value = "all";
+        filterBudget.value = "all";
+        filterBeds.value = "all";
+        filterListings();
+      });
+
+      // Quick category filter trigger from cards
+      window.filterByCategory = function(catId) {
+        filterCat.value = catId;
+        filterListings();
+        
+        // Smooth scroll to listings grid
+        document.getElementById("listings-anchor").scrollIntoView({ behavior: "smooth" });
+      };
+
+      function filterListings() {
+        const locVal = filterLoc.value;
+        const catVal = filterCat.value;
+        const budgetVal = filterBudget.value;
+        const bedsVal = filterBeds.value;
+
+        const filtered = RealEstateData.properties.filter(p => {
+          // Location filter
+          if (locVal !== "all" && !p.location.toLowerCase().includes(locVal.toLowerCase())) return false;
+          // Category filter
+          if (catVal !== "all" && p.category !== catVal) return false;
+          // Budget filter
+          if (budgetVal !== "all" && p.price > parseInt(budgetVal)) return false;
+          // BHK size filter
+          if (bedsVal !== "all" && p.bedrooms < parseInt(bedsVal)) return false;
+
+          return true;
+        });
+
+        renderListingsGrid(filtered);
+      }
+
+      function renderListingsGrid(props) {
+        const grid = document.getElementById("listings-grid-container");
+        const emptyState = document.getElementById("no-listings-message");
+        if (!grid) return;
+
+        if (props.length === 0) {
+          grid.innerHTML = "";
+          emptyState.style.display = "block";
+          return;
+        }
+
+        emptyState.style.display = "none";
+        let html = "";
+        props.forEach(p => {
+          html += `
+            <div class="property-card">
+              <div class="property-img-container">
+                <img src="${p.image}" alt="${p.name}" class="lightbox-trigger">
+                <button class="property-wishlist-btn ${wishlist.includes(p.id) ? 'active' : ''}" data-id="${p.id}" onclick="toggleWishlist('${p.id}')" aria-label="Wishlist">
+                  <i data-lucide="heart"></i>
+                </button>
+                <span class="property-tag">${p.bedrooms ? `${p.bedrooms} BHK` : 'Commercial'}</span>
+              </div>
+              <div class="property-info">
+                <span class="property-loc"><i data-lucide="map-pin" style="width:14px;"></i>${p.location}</span>
+                <h3 class="property-title">${p.name}</h3>
+                <div class="property-meta">
+                  <span><i data-lucide="maximize" style="width:14px; display:inline-block; margin-right:4px;"></i>${p.area}</span>
+                  <span><i data-lucide="shield-check" style="width:14px; display:inline-block; margin-right:4px;"></i>Verified Title</span>
+                  <span><i data-lucide="trending-up" style="width:14px; display:inline-block; margin-right:4px;"></i>Yield: ${p.roi}</span>
+                </div>
+                <p style="font-size:0.85rem; margin-bottom: 20px; line-height:1.5;">${p.description}</p>
+                <div class="property-price-row">
+                  <span class="property-price">${p.formattedPrice || '₹' + (p.price / 10000000).toFixed(1) + ' Cr'}</span>
+                  <div style="display:flex; gap: 8px;">
+                    <button class="btn btn-outline" style="padding: 8px 12px; font-size:0.75rem;" onclick="toggleCompare('${p.id}')" aria-label="Compare">
+                      <i data-lucide="git-compare"></i>
+                    </button>
+                    <button class="btn btn-gold" style="padding: 8px 16px; font-size:0.75rem;" onclick="downloadBrochure('${p.name}')">Brochure</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          `;
+        });
+        grid.innerHTML = html;
+        
+        // Re-initialize lightbox triggers & Lucide icons
+        if (typeof initLightbox === "function") initLightbox();
+        if (typeof lucide !== 'undefined') lucide.createIcons();
+      }
+    });
+  </script>
+</body>
+</html>

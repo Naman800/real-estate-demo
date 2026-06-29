@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Strategic Partners, Builders & Wealth Associates | AURA Elite</title>
+  <meta name="description" content="View AURA Elite strategic banking associates, legal counsels, premium construction developers, and private client advisory partners.">
+  <meta name="keywords" content="real estate partners India, DLF homes associate, HDFC home loans, luxury home developers, RERA legal counsel">
+  <link rel="canonical" href="https://www.auraelite.com/partners.html">
+
+  <!-- OPEN GRAPH & TWITTER -->
+  <meta property="og:title" content="Strategic Partners & Wealth Associates | AURA Elite">
+  <meta property="og:description" content="Banking, construction, legal, and private client partners supporting our elite acquisitions.">
+  <meta property="og:image" content="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=800&q=80">
+  <meta property="og:url" content="https://www.auraelite.com/partners.html">
+  <meta property="og:type" content="website">
+
+  <!-- STYLES -->
+  <link rel="stylesheet" href="css/style.css">
+  
+  <!-- FONTS & ICONS (CDN) -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+  <!-- HEADER -->
+  <header></header>
+
+  <!-- BREADCRUMBS -->
+  <section class="breadcrumbs-section">
+    <div class="container">
+      <div class="breadcrumbs">
+        <a href="index.html">Home</a>
+        <i data-lucide="chevron-right" style="width:14px; height:14px;"></i>
+        <span>Our Partners</span>
+      </div>
+    </div>
+  </section>
+
+  <main class="page-transition">
+    <!-- PAGE BANNER -->
+    <section class="page-banner">
+      <div class="container">
+        <span class="section-subtitle">Affiliate Network</span>
+        <h1>Partners & Associates</h1>
+        <div class="section-divider-line"></div>
+      </div>
+    </section>
+
+    <!-- BANKING ASSOCIATES -->
+    <section class="page-section">
+      <div class="container partners-block">
+        <div class="section-header">
+          <span class="section-subtitle">Financial Channels</span>
+          <h2 class="section-title">Banking & Wealth Partners</h2>
+          <p>Our relationships with top-tier private wealth banking desks ensure smooth financing channels and custom mortgage rates for our clients.</p>
+          <div class="section-divider-line"></div>
+        </div>
+
+        <div class="logos-grid" id="banking-logos-container">
+          <!-- Loaded dynamically from data.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- DEVELOPMENT & BUILDERS PARTNERS -->
+    <section class="page-section" style="background-color: var(--bg-secondary); border-top: 1px solid var(--border-color); border-bottom: 1px solid var(--border-color);">
+      <div class="container partners-block" style="margin-bottom: 0;">
+        <div class="section-header">
+          <span class="section-subtitle">Construction Integrity</span>
+          <h2 class="section-title">Elite Construction Partners</h2>
+          <p>We work exclusively with developers who have a verified track record of timely delivery, structural stability, and luxury finishing.</p>
+          <div class="section-divider-line"></div>
+        </div>
+
+        <div class="logos-grid" id="developer-logos-container">
+          <!-- Loaded dynamically from data.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- LEGAL & REGULATORY COUNSELS -->
+    <section class="page-section">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-subtitle">Title Safety</span>
+          <h2 class="section-title">Legal & Escrow Partners</h2>
+          <p>These legal associates conduct all property audits, RERA registrations, and title clearances before acquisitions are finalized.</p>
+          <div class="section-divider-line"></div>
+        </div>
+
+        <div class="cards-grid" id="legal-cards-container" style="grid-template-columns: 1fr 1fr;">
+          <!-- Loaded from data.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- CLIENT LOGOS / ASSOCIATIONS -->
+    <section class="page-section" style="background-color: var(--bg-secondary); border-top: 1px solid var(--border-color);">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-subtitle font-sans">Associations</span>
+          <h2 class="section-title">Institutional Associations</h2>
+          <p>We advise corporate syndicates and investment offices on prime real estate portfolios.</p>
+          <div class="section-divider-line"></div>
+        </div>
+
+        <div class="logos-grid" style="grid-template-columns: repeat(5, 1fr); opacity: 0.6;">
+          <div class="partner-logo-box" style="font-size: 1.1rem; padding: 25px;">SOMA CORP</div>
+          <div class="partner-logo-box" style="font-size: 1.1rem; padding: 25px;">NORDIC INV</div>
+          <div class="partner-logo-box" style="font-size: 1.1rem; padding: 25px;">APEX LAND</div>
+          <div class="partner-logo-box" style="font-size: 1.1rem; padding: 25px;">KAPUR FOUND</div>
+          <div class="partner-logo-box" style="font-size: 1.1rem; padding: 25px;">GULF TRUST</div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer></footer>
+
+  <!-- SCRIPTS -->
+  <script src="js/data.js"></script>
+  <script src="js/main.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      if (typeof RealEstateData === "undefined") return;
+
+      // 1. Render Banking Logos
+      const bankingContainer = document.getElementById("banking-logos-container");
+      if (bankingContainer) {
+        let bankHtml = "";
+        RealEstateData.partners.banking.forEach(b => {
+          bankHtml += `
+            <div class="partner-logo-box">
+              ${b.logoText}
+              <span style="display:block; font-size:0.65rem; color:var(--text-muted); font-family:var(--font-sans); margin-top:5px; font-weight:600; text-transform:uppercase; letter-spacing:0.05em;">${b.name.split(' ')[1] || 'desk'}</span>
+            </div>
+          `;
+        });
+        bankingContainer.innerHTML = bankHtml;
+      }
+
+      // 2. Render Developer Logos
+      const devContainer = document.getElementById("developer-logos-container");
+      if (devContainer) {
+        let devHtml = "";
+        RealEstateData.partners.construction.forEach(c => {
+          devHtml += `
+            <div class="partner-logo-box">
+              ${c.logoText}
+            </div>
+          `;
+        });
+        devContainer.innerHTML = devHtml;
+      }
+
+      // 3. Render Legal Cards
+      const legalContainer = document.getElementById("legal-cards-container");
+      if (legalContainer) {
+        let legalHtml = "";
+        RealEstateData.partners.legal.forEach(l => {
+          legalHtml += `
+            <div class="property-card" style="padding: 30px; flex-direction:row; gap:20px; align-items:center; background-color: var(--bg-tertiary);">
+              <i data-lucide="scale" style="width: 32px; height:32px; color:var(--accent-primary); flex-shrink:0;"></i>
+              <div>
+                <h4 style="font-size: 1.25rem; margin-bottom: 6px;">${l.name}</h4>
+                <p style="font-size: 0.85rem;">${l.description}</p>
+              </div>
+            </div>
+          `;
+        });
+        legalContainer.innerHTML = legalHtml;
+      }
+
+      if (typeof lucide !== 'undefined') lucide.createIcons();
+    });
+  </script>
+</body>
+</html>

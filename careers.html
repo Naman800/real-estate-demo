@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Careers at AURA Elite | Luxury Real Estate Careers</title>
+  <meta name="description" content="Join our elite private office. Explore our company culture, advisor benefits, and apply for open senior advisory or commercial consulting roles.">
+  <meta name="keywords" content="real estate jobs India, luxury broker careers, commercial property consultant roles, work at AURA Elite">
+  <link rel="canonical" href="https://www.auraelite.com/careers.html">
+
+  <!-- OPEN GRAPH & TWITTER -->
+  <meta property="og:title" content="Careers & Open Positions | AURA Elite">
+  <meta property="og:description" content="Shape the future of luxury real estate brokerage. Join India's leading private property office.">
+  <meta property="og:image" content="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=800&q=80">
+  <meta property="og:url" content="https://www.auraelite.com/careers.html">
+  <meta property="og:type" content="website">
+
+  <!-- STYLES -->
+  <link rel="stylesheet" href="css/style.css">
+  
+  <!-- FONTS & ICONS (CDN) -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+  <!-- HEADER -->
+  <header></header>
+
+  <!-- BREADCRUMBS -->
+  <section class="breadcrumbs-section">
+    <div class="container">
+      <div class="breadcrumbs">
+        <a href="index.html">Home</a>
+        <i data-lucide="chevron-right" style="width:14px; height:14px;"></i>
+        <span>Careers</span>
+      </div>
+    </div>
+  </section>
+
+  <main class="page-transition">
+    <!-- PAGE BANNER -->
+    <section class="page-banner">
+      <div class="container">
+        <span class="section-subtitle">Join Our Team</span>
+        <h1>Careers at AURA Elite</h1>
+        <div class="section-divider-line"></div>
+      </div>
+    </section>
+
+    <!-- CULTURE SECTION -->
+    <section class="page-section">
+      <div class="container about-intro-grid">
+        <div>
+          <span class="section-subtitle" style="text-align: left; margin-bottom: 8px;">Our Culture</span>
+          <h2 style="font-size: 2.25rem; margin-bottom: 20px;">Exceptional People. Exceptional Results.</h2>
+          <p style="font-size: 1.05rem; margin-bottom: 20px;" id="careers-culture-text">At AURA Elite, we believe that exceptional properties require exceptional people. We foster an environment of collaboration, continuous growth, and high standards. Our team members enjoy the autonomy to shape their careers and the support to achieve their full potential.</p>
+          <p>We combine deep research skills with high brokerage standards. As a member of our private office advisory, you will deal with premium residential developments, luxury villas, and Grade-A business assets.</p>
+        </div>
+        <div>
+          <img src="https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=800&q=80" alt="Office Collaboration Room" style="width: 100%; border-radius: 8px; box-shadow: var(--shadow-md); height: 320px; object-fit: cover;">
+        </div>
+      </div>
+    </section>
+
+    <!-- BENEFITS SECTION -->
+    <section class="page-section" style="background-color: var(--bg-secondary); border-top: 1px solid var(--border-color); border-bottom: 1px solid var(--border-color);">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-subtitle">Associate Support</span>
+          <h2 class="section-title">Employee Benefits</h2>
+          <p>We invest heavily in our consultants' professional development, physical health, and financial prosperity.</p>
+          <div class="section-divider-line"></div>
+        </div>
+
+        <div class="cards-grid" style="grid-template-columns: repeat(5, 1fr);" id="benefits-grid">
+          <!-- Populated dynamically via JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- OPEN POSITIONS ACCORDION SECTION -->
+    <section class="page-section">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-subtitle">Registry of Roles</span>
+          <h2 class="section-title">Open Opportunities</h2>
+          <p>Review our active openings across residential sales, commercial assets, and client relations management desks.</p>
+          <div class="section-divider-line"></div>
+        </div>
+
+        <div class="jobs-list" id="jobs-accordion-container">
+          <!-- Accordion List loaded from JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- MODAL APPLICATION OVERLAY -->
+    <div class="modal-overlay" id="application-modal">
+      <div class="modal-box glass">
+        <button class="modal-close" id="close-modal-btn">&times;</button>
+        <h3 style="font-size: 1.6rem; margin-bottom: 24px; color: var(--accent-primary); border-bottom: 1px solid var(--border-color); padding-bottom: 12px;">Apply For Role</h3>
+        
+        <form id="job-application-form">
+          <input type="hidden" id="app-job-title" value="">
+          
+          <div class="calc-group" style="margin-bottom: 15px;">
+            <label for="app-name">Full Name *</label>
+            <input type="text" id="app-name" required placeholder="e.g. Priyanjali Sen">
+          </div>
+          <div class="calc-group" style="margin-bottom: 15px;">
+            <label for="app-email">Email Address *</label>
+            <input type="email" id="app-email" required placeholder="e.g. priya@gmail.com">
+          </div>
+          <div class="calc-group" style="margin-bottom: 15px;">
+            <label for="app-phone">Phone Number *</label>
+            <input type="tel" id="app-phone" required placeholder="e.g. +91 91234 56789">
+          </div>
+          <div class="calc-group" style="margin-bottom: 15px;">
+            <label for="app-portfolio">LinkedIn Profile / Portfolio Link</label>
+            <input type="url" id="app-portfolio" placeholder="https://linkedin.com/in/username">
+          </div>
+          <div class="calc-group" style="margin-bottom: 20px;">
+            <label for="app-cover">Why do you want to join AURA Elite?</label>
+            <textarea id="app-cover" style="width:100%; min-height:80px; padding:12px; border:1px solid var(--border-color); background-color:var(--bg-primary); border-radius:4px; font-family:var(--font-sans); resize:vertical;" placeholder="Write a brief cover brief..."></textarea>
+          </div>
+          
+          <button type="submit" class="btn btn-gold" style="width: 100%;">Submit Official Application</button>
+        </form>
+      </div>
+    </div>
+  </main>
+
+  <!-- FOOTER -->
+  <footer></footer>
+
+  <!-- SCRIPTS -->
+  <script src="js/data.js"></script>
+  <script src="js/main.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      if (typeof RealEstateData === "undefined") return;
+
+      // 1. Render Culture details
+      const cultureText = document.getElementById("careers-culture-text");
+      if (cultureText) cultureText.textContent = RealEstateData.careers.culture;
+
+      // 2. Render Benefits (5-column cards grid)
+      const benefitsContainer = document.getElementById("benefits-grid");
+      if (benefitsContainer) {
+        let benHtml = "";
+        const icons = ["piggy-bank", "heart-pulse", "graduation-cap", "plane-takeoff", "smile"];
+        RealEstateData.careers.benefits.forEach((b, idx) => {
+          benHtml += `
+            <div class="property-card" style="padding: 24px; text-align: center; background-color: var(--bg-tertiary);">
+              <i data-lucide="${icons[idx]}" style="width: 28px; height: 28px; color: var(--accent-primary); margin-bottom: 15px;"></i>
+              <p style="font-size: 0.85rem; font-weight: 500; line-height: 1.5; color: var(--text-primary);">${b}</p>
+            </div>
+          `;
+        });
+        benefitsContainer.innerHTML = benHtml;
+      }
+
+      // 3. Render Jobs Accordion
+      const jobsContainer = document.getElementById("jobs-accordion-container");
+      if (jobsContainer) {
+        let jobsHtml = "";
+        RealEstateData.careers.jobs.forEach(job => {
+          const reqs = job.requirements.map(r => `<li>${r}</li>`).join("");
+          jobsHtml += `
+            <div class="job-item" id="${job.id}">
+              <div class="job-header" onclick="toggleAccordion('${job.id}')">
+                <div>
+                  <h3>${job.title}</h3>
+                  <div class="job-meta-labels">
+                    <span><i data-lucide="map-pin" style="width:12px; display:inline; vertical-align:middle; margin-right:3px;"></i>${job.location}</span>
+                    <span>•</span>
+                    <span>${job.department}</span>
+                    <span>•</span>
+                    <span>${job.type}</span>
+                  </div>
+                </div>
+                <i data-lucide="chevron-down" class="job-icon"></i>
+              </div>
+              <div class="job-body">
+                <p style="font-size: 0.95rem; margin-bottom: 15px;">${job.description}</p>
+                
+                <h4>Key Qualifications:</h4>
+                <ul style="margin-bottom: 24px; font-size: 0.9rem;">
+                  ${reqs}
+                </ul>
+                
+                <button class="btn btn-gold" onclick="openApplicationModal('${job.title}')">Apply For This Position</button>
+              </div>
+            </div>
+          `;
+        });
+        jobsContainer.innerHTML = jobsHtml;
+      }
+
+      if (typeof lucide !== 'undefined') lucide.createIcons();
+
+      // Accordion toggle logic
+      window.toggleAccordion = function(jobId) {
+        const item = document.getElementById(jobId);
+        if (!item) return;
+        const isOpen = item.classList.contains("open");
+        
+        // Close all first
+        document.querySelectorAll(".job-item").forEach(i => i.classList.remove("open"));
+        
+        if (!isOpen) {
+          item.classList.add("open");
+        }
+      };
+
+      // Modal application form logic
+      const modal = document.getElementById("application-modal");
+      const modalJobTitleInput = document.getElementById("app-job-title");
+
+      window.openApplicationModal = function(jobTitle) {
+        modalJobTitleInput.value = jobTitle;
+        modal.style.display = "flex";
+      };
+
+      document.getElementById("close-modal-btn").addEventListener("click", () => {
+        modal.style.display = "none";
+      });
+
+      modal.addEventListener("click", (e) => {
+        if (e.target === modal) modal.style.display = "none";
+      });
+
+      document.getElementById("job-application-form").addEventListener("submit", (e) => {
+        e.preventDefault();
+        document.getElementById("job-application-form").reset();
+        modal.style.display = "none";
+        showToast("Application submitted! Thank you.", "check");
+      });
+    });
+  </script>
+</body>
+</html>

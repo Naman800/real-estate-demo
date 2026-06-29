@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  
+  <!-- SEO METADATA -->
+  <title>Luxury Real Estate Insights & Market Trends | AURA Elite</title>
+  <meta name="description" content="Read our collection of 12 luxury real estate articles. Covering market outlooks, property investment guides, smart home trends, tax laws, and interior designs.">
+  <meta name="keywords" content="luxury real estate trends, property investment advice, first-time home buyer guides, rental yield strategies India">
+  <link rel="canonical" href="https://www.auraelite.com/blog.html">
+
+  <!-- OPEN GRAPH & TWITTER -->
+  <meta property="og:title" content="Real Estate Insights & Investment Analysis | AURA Elite">
+  <meta property="og:description" content="Stay informed with expert analysis on residential appreciation, Grade-A commercial yields, and luxury design trends.">
+  <meta property="og:image" content="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=800&q=80">
+  <meta property="og:url" content="https://www.auraelite.com/blog.html">
+  <meta property="og:type" content="website">
+
+  <!-- STYLES -->
+  <link rel="stylesheet" href="css/style.css">
+  
+  <!-- FONTS & ICONS (CDN) -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <!-- FAQ SCHEMA MARKUP -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "What are the primary emerging luxury real estate trends in 2026?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "The primary trends shaping luxury real estate in 2026 are biophilic design architecture, custom home wellness suites (infrared saunas, cryotherapy chambers), and fully integrated AI-managed home automation systems."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Which regions in India are showing the strongest property appreciation in 2026?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "In 2026, the key growth hubs are North Bengaluru (due to airport expansion infrastructure), East Pune (corporate tech hubs Hinjawadi/Kharadi), and coastal North Goa (Assagao/Siolim) driven by HNI holiday home demand."
+        }
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <!-- HEADER -->
+  <header></header>
+
+  <!-- BREADCRUMBS -->
+  <section class="breadcrumbs-section">
+    <div class="container">
+      <div class="breadcrumbs">
+        <a href="index.html">Home</a>
+        <i data-lucide="chevron-right" style="width:14px; height:14px;"></i>
+        <span id="breadcrumb-current">Insights & Blog</span>
+      </div>
+    </div>
+  </section>
+
+  <main class="page-transition">
+    <!-- PAGE BANNER -->
+    <section class="page-banner" id="blog-banner-section">
+      <div class="container">
+        <span class="section-subtitle">Real Estate Intelligence</span>
+        <h1 id="blog-page-title">Market Insights & Trends</h1>
+        <div class="section-divider-line"></div>
+      </div>
+    </section>
+
+    <!-- MAIN GRID OR ARTICLE DETAIL AREA -->
+    <section class="page-section">
+      <div class="container">
+        
+        <!-- SEARCH & CATEGORY FILTER PANEL (HIDDEN IN SINGLE-VIEW) -->
+        <div id="blog-filter-panel">
+          <div class="blog-search-bar">
+            <input type="text" id="blog-search-input" placeholder="Search insights by title or summary...">
+            <button id="blog-search-btn" aria-label="Search"><i data-lucide="search"></i></button>
+          </div>
+
+          <div class="gallery-filter" id="blog-category-filters">
+            <button class="filter-btn active" data-cat="all">All Insights</button>
+            <button class="filter-btn" data-cat="Market Insights">Market Insights</button>
+            <button class="filter-btn" data-cat="Investment Advisory">Investment Advisory</button>
+            <button class="filter-btn" data-cat="Buying Guide">Buying Guide</button>
+            <button class="filter-btn" data-cat="Lifestyle & Design">Design & Tech</button>
+            <button class="filter-btn" data-cat="Tax & Legal">Tax & Legal</button>
+          </div>
+        </div>
+
+        <!-- BLOG CARD GRID -->
+        <div class="cards-grid" id="blog-grid-container">
+          <!-- Populated dynamically via JS -->
+        </div>
+
+        <!-- DYNAMIC SINGLE ARTICLE VIEW CONTAINER (HIDDEN BY DEFAULT) -->
+        <div id="blog-detail-view" style="display: none;" class="blog-detail-container">
+          <!-- Populated dynamically when opening a post -->
+        </div>
+
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer></footer>
+
+  <!-- SCRIPTS -->
+  <script src="js/data.js"></script>
+  <script src="js/main.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      if (typeof RealEstateData === "undefined") return;
+
+      const grid = document.getElementById("blog-grid-container");
+      const detailView = document.getElementById("blog-detail-view");
+      const filterPanel = document.getElementById("blog-filter-panel");
+      const banner = document.getElementById("blog-banner-section");
+      const searchInput = document.getElementById("blog-search-input");
+      const currentBreadcrumb = document.getElementById("breadcrumb-current");
+      
+      let currentActiveCategory = "all";
+      let searchKeyword = "";
+
+      // 1. Initial Render of blog list
+      renderBlogs();
+
+      // Check if URL has ?article=ID to trigger direct loading
+      const urlParams = new URLSearchParams(window.location.search);
+      const articleId = parseInt(urlParams.get("article"));
+      if (articleId) {
+        openArticle(articleId, false); // open without pushing history again
+      }
+
+      // 2. Bind Category Filters
+      const filterBtns = document.querySelectorAll("#blog-category-filters .filter-btn");
+      filterBtns.forEach(btn => {
+        btn.addEventListener("click", () => {
+          filterBtns.forEach(b => b.classList.remove("active"));
+          btn.classList.add("active");
+          currentActiveCategory = btn.getAttribute("data-cat");
+          renderBlogs();
+        });
+      });
+
+      // 3. Bind Search Bar
+      searchInput.addEventListener("input", () => {
+        searchKeyword = searchInput.value.toLowerCase().trim();
+        renderBlogs();
+      });
+
+      function renderBlogs() {
+        let posts = RealEstateData.blog;
+        
+        // Filter by Category
+        if (currentActiveCategory !== "all") {
+          posts = posts.filter(p => p.category === currentActiveCategory);
+        }
+
+        // Filter by Search Keyword
+        if (searchKeyword !== "") {
+          posts = posts.filter(p => p.title.toLowerCase().includes(searchKeyword) || p.summary.toLowerCase().includes(searchKeyword));
+        }
+
+        if (posts.length === 0) {
+          grid.innerHTML = `<p style="grid-column: 1/-1; text-align: center; color: var(--text-muted); padding: 50px 0;">No matching articles found. Try another search query.</p>`;
+          return;
+        }
+
+        let html = "";
+        posts.forEach(p => {
+          html += `
+            <div class="blog-card" onclick="openArticle(${p.id})">
+              <div class="blog-card-img">
+                <img src="${p.image}" alt="${p.title}">
+              </div>
+              <div class="blog-card-body">
+                <div class="blog-card-meta">
+                  <span>${p.category}</span>
+                  <span>•</span>
+                  <span>${p.readTime}</span>
+                </div>
+                <h3 class="blog-card-title">${p.title}</h3>
+                <p class="blog-card-summary">${p.summary}</p>
+                <span class="btn-text">Read Article</span>
+              </div>
+            </div>
+          `;
+        });
+        grid.innerHTML = html;
+      }
+
+      window.openArticle = function(id, pushState = true) {
+        const post = RealEstateData.blog.find(p => p.id === id);
+        if (!post) return;
+
+        // Push URL state for back navigation & bookmark support
+        if (pushState) {
+          const newUrl = window.location.protocol + "//" + window.location.host + window.location.pathname + `?article=${id}`;
+          window.history.pushState({ path: newUrl }, '', newUrl);
+        }
+
+        // Parse markdown style code titles from blog contents
+        const formattedContent = post.content
+          .replace(/\r\n/g, '\n')
+          .split('\n\n')
+          .map(paragraph => {
+            if (paragraph.startsWith('### ')) {
+              return `<h3 style="font-size:1.6rem; color:var(--text-primary); margin:35px 0 15px 0;">${paragraph.replace('### ', '')}</h3>`;
+            } else if (paragraph.startsWith('- ')) {
+              const listItems = paragraph.split('\n').map(li => `<li style="margin-left: 20px; list-style-type: square; margin-bottom: 8px;">${li.replace('- ', '')}</li>`).join('');
+              return `<ul style="margin-bottom: 24px;">${listItems}</ul>`;
+            } else {
+              return `<p style="margin-bottom: 20px; line-height: 1.8;">${paragraph.trim()}</p>`;
+            }
+          })
+          .join('');
+
+        // Update breadcrumb and header titles
+        currentBreadcrumb.innerHTML = `<a href="blog.html" onclick="event.preventDefault(); closeArticle();">Insights & Blog</a> <i data-lucide="chevron-right" style="width:14px; height:14px; display:inline-block; vertical-align:middle; margin: 0 4px;"></i> <span>${post.title}</span>`;
+        if (typeof lucide !== 'undefined') lucide.createIcons();
+
+        // Swap display states
+        filterPanel.style.display = "none";
+        grid.style.display = "none";
+        banner.style.display = "none";
+
+        detailView.innerHTML = `
+          <button class="btn btn-outline" onclick="closeArticle()" style="margin-bottom: 30px;">
+            <i data-lucide="arrow-left" style="width:16px; height:16px;"></i> Back to Insights
+          </button>
+          <div class="blog-card-meta" style="font-size:0.9rem; margin-bottom:15px;">
+            <span>${post.category}</span>
+            <span>•</span>
+            <span>${post.date}</span>
+            <span>•</span>
+            <span>${post.readTime}</span>
+          </div>
+          <h1 style="font-size: 3rem; margin-bottom: 30px; font-family: var(--font-serif);">${post.title}</h1>
+          <img src="${post.image}" alt="${post.title}" class="blog-detail-img">
+          <div class="blog-detail-content">${formattedContent}</div>
+          
+          <div class="luxury-divider" style="margin-top: 60px;">
+            <div class="divider-line"></div>
+            <div class="divider-diamond"></div>
+            <div class="divider-line"></div>
+          </div>
+
+          <div style="background-color: var(--bg-secondary); padding:35px; border-radius:6px; border:1px solid var(--border-color); text-align:center; margin-top:50px;">
+            <h4 style="font-family: var(--font-serif); font-size:1.4rem; margin-bottom:12px;">Interested in investing?</h4>
+            <p style="font-size:0.9rem; margin-bottom:20px; max-width:500px; margin-left:auto; margin-right:auto;">Schedule a private strategic briefing with our investment analysts to outline customized asset returns.</p>
+            <a href="consultation.html" class="btn btn-gold">Request Allocation Strategy</a>
+          </div>
+        `;
+
+        detailView.style.display = "block";
+        if (typeof lucide !== 'undefined') lucide.createIcons();
+        
+        // Scroll to top of article viewport
+        window.scrollTo({ top: 150, behavior: "smooth" });
+      };
+
+      window.closeArticle = function() {
+        // Clear query parameters from URL
+        const cleanUrl = window.location.protocol + "//" + window.location.host + window.location.pathname;
+        window.history.pushState({ path: cleanUrl }, '', cleanUrl);
+
+        // Reset display
+        detailView.style.display = "none";
+        filterPanel.style.display = "block";
+        grid.style.display = "grid";
+        banner.style.display = "block";
+
+        // Reset breadcrumbs
+        currentBreadcrumb.textContent = "Insights & Blog";
+        window.scrollTo({ top: 150, behavior: "smooth" });
+      };
+
+      // Listen to popstate for back button behavior
+      window.addEventListener("popstate", (e) => {
+        const id = new URLSearchParams(window.location.search).get("article");
+        if (id) {
+          openArticle(parseInt(id), false);
+        } else {
+          closeArticle();
+        }
+      });
+    });
+  </script>
+</body>
+</html>
